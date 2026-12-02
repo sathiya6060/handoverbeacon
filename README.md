@@ -11,12 +11,12 @@
 Agent skills for production support engineers and SRE teams, built for
 Claude Code, Codex and Cursor. If your on-call work means incident
 management, log analysis, RCA and root cause analysis on banking and
-payment systems, these skills turn raw logs and shift notes into a shift
+payment systems, these skills turn pre-redacted log excerpts and selected shift notes into a shift
 handover, a manager update and an evidence-first payment failure RCA —
 with PII masking applied before anything is quoted.
 
 **One-line pitch:** plain AI chat guesses; these skills cite the log line
-behind every claim, mask PAN/card/mobile/UPI/email/Aadhaar/IFSC/account/token values, report money
+behind every claim, keep PAN/card/mobile/UPI/email/Aadhaar/IFSC/account values out of the output, report money
 impact only from explicit amounts, and say "insufficient evidence"
 instead of inventing a root cause.
 
@@ -60,8 +60,8 @@ Then just talk to your agent: "write my shift handover from these notes",
   addresses, unlabelled account numbers and ungrouped Aadhaar numbers
   are not caught. Review output before sharing
   (see [`SECURITY.md`](SECURITY.md)).
-- No log collection, dashboards or alerting; it works on logs/notes you
-  paste into your agent session.
+- No log collection, dashboards or alerting; it works on pre-redacted excerpts and
+  selected notes you share in your agent session.
 - Money impact and counts are only as good as the fields in your input;
   absent data is reported as `unknown`, never estimated.
 - Planned work: see [ROADMAP.md](ROADMAP.md).
@@ -129,7 +129,7 @@ and payment production support, written down as agent skills.
 
 New payment-failure patterns and masking edge cases are welcome — see
 [CONTRIBUTING.md](CONTRIBUTING.md) and the issue templates. Every pattern
-needs a synthetic example; never paste real customer data or real logs
+needs a synthetic example; never put real customer data or real logs
 into an issue.
 
 ⭐ If this saves you time on shift, a star helps other support engineers
