@@ -16,5 +16,7 @@ jobs:
         run: python3 tests/masking_test.py
       - name: Check evals structure
         run: python3 evals/check_evals.py
+      - name: Run evals against expected outputs
+        run: python3 evals/run_evals.py
       - name: Check markdown links
         run: python3 tests/check_links.py
