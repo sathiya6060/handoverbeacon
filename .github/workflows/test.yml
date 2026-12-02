@@ -1,11 +1,11 @@
-name: Masking tests
+name: Tests
 
 on:
   push:
   pull_request:
 
 jobs:
-  masking-test:
+  test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -14,3 +14,7 @@ jobs:
           python-version: "3.x"
       - name: Run masking tests
         run: python3 tests/masking_test.py
+      - name: Check evals structure
+        run: python3 evals/check_evals.py
+      - name: Check markdown links
+        run: python3 tests/check_links.py
