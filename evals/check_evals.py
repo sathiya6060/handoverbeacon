@@ -13,8 +13,9 @@ def main():
     if not cases: errors.append("no cases")
     seen = set()
     for c in cases:
-        for field in ("id","skill","input","expected_behaviours","forbidden_behaviours"):
+        for field in ("id","skill","input","expected_behaviours","forbidden_behaviours","must_contain"):
             if not c.get(field): errors.append(f"{c.get('id','?')}: missing/empty {field}")
+        if not isinstance(c.get("must_not_contain"), list): errors.append(f"{c.get('id','?')}: must_not_contain must be a list")
         if c.get("id") in seen: errors.append(f"duplicate id {c.get('id')}")
         seen.add(c.get("id"))
         if c.get("input") and not (ROOT/c["input"]).exists():

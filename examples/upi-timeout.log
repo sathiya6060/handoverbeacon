@@ -3,5 +3,6 @@
 2026-03-10 09:15:40 ERROR upi-service txn=UPI3001 status=FAILED amount=750.00 reason=BANK_TIMEOUT upi=testpayer@okfakeupi
 2026-03-10 09:16:05 ERROR upi-service txn=UPI3002 status=FAILED amount=1250.00 reason=BANK_TIMEOUT mobile=7654321098
 2026-03-10 09:16:31 WARN  upi-service txn=UPI3001 retry attempt=2
+2026-03-10 09:17:05 WARN  upi-service kyc check aadhaar=2345 6789 0123 ifsc=TEST0123456 account=123456789012 email=fake.customer@example.com
 2026-03-10 09:18:20 INFO  upi-service bank response normal rtt=410ms
 2026-03-10 09:18:44 INFO  upi-service txn=UPI3003 status=SUCCESS amount=499.00

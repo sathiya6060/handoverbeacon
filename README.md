@@ -16,7 +16,7 @@ handover, a manager update and an evidence-first payment failure RCA —
 with PII masking applied before anything is quoted.
 
 **One-line pitch:** plain AI chat guesses; these skills cite the log line
-behind every claim, mask PAN/card/mobile/UPI/token values, report money
+behind every claim, mask PAN/card/mobile/UPI/email/Aadhaar/IFSC/account/token values, report money
 impact only from explicit amounts, and say "insufficient evidence"
 instead of inventing a root cause.
 
@@ -42,18 +42,24 @@ not allowed to share with an AI agent.
 
 | Host | Command | Status |
 |---|---|---|
-| Any host via skills CLI | `npx skills add sathiya6060/handoverbeacon` | Tested — installs all 3 skills |
-| Claude Code | `npx skills add sathiya6060/handoverbeacon` | Should work, not yet verified |
-| Codex | `npx skills add sathiya6060/handoverbeacon` | Should work, not yet verified |
-| Cursor | `npx skills add sathiya6060/handoverbeacon` | Should work, not yet verified |
+| Any host via skills CLI | `npx skills add sathiya6060/handoverbeacon` | Tested 2026-12-02 — installs all 3 skills |
+| Claude Code | `npx skills add sathiya6060/handoverbeacon -a claude-code` | Tested 2026-12-02 — 3 skills into `.claude/skills/` |
+| Codex | `npx skills add sathiya6060/handoverbeacon -a codex` | Tested 2026-12-02 — 3 skills into `.agents/skills/` |
+| Cursor | `npx skills add sathiya6060/handoverbeacon -a cursor` | Tested 2026-12-02 — 3 skills into `.agents/skills/` |
+
+Installs verified 2026-12-02 by running each command in a clean temp
+directory and checking the 3 skill folders landed at the paths above.
+That verifies installation only, not in-host behaviour.
 
 Then just talk to your agent: "write my shift handover from these notes",
 "draft a manager update for this incident", "do an RCA on this log".
 
 ## Limits
 
-- Pattern-based masking is a safety net, not a guarantee — review output
-  before sharing (see [`SECURITY.md`](SECURITY.md)).
+- Pattern-based masking is a safety net, not a guarantee — names,
+  addresses, unlabelled account numbers and ungrouped Aadhaar numbers
+  are not caught. Review output before sharing
+  (see [`SECURITY.md`](SECURITY.md)).
 - No log collection, dashboards or alerting; it works on logs/notes you
   paste into your agent session.
 - Money impact and counts are only as good as the fields in your input;
@@ -96,7 +102,8 @@ Production logs contain customer data. This pack is built so a support
 lead can defend using it:
 
 - **Masking tests, published.** [`tests/masking_test.py`](tests/masking_test.py)
-  plants fake PAN, card, mobile, UPI and token/password values in the
+  plants fake PAN, card, mobile, UPI, email, Aadhaar, IFSC, account and
+  token/password values in the
   example logs and asserts zero leaks after masking. CI runs it on every
   push and pull request.
 - **Evidence rule.** Every RCA claim cites the masked log line that proves

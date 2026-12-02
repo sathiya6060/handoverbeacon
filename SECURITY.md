@@ -35,8 +35,10 @@ patterns, for:
 - Indian PAN (`ABCDE1234F` pattern)
 - Card numbers, 13–19 digits, with or without space/dash separators
 - Indian mobile numbers, with or without `+91`
-- UPI ids (the pattern also matches email-shaped strings, so emails are
-  masked too — deliberate over-masking)
+- UPI ids and email addresses (one pattern covers both)
+- Aadhaar numbers grouped 4-4-4 (space or dash)
+- IFSC codes
+- Bank account numbers when labelled (`account=`, `acct=`, `a/c=`)
 - `token=`, `password=`, `secret=`, `api_key=`, `authorization=` values,
   including `Bearer` tokens
 
@@ -44,9 +46,9 @@ patterns, for:
 
 Masking is pattern-based and is a safety net, not a guarantee:
 
-- Names, addresses, account numbers in free text, Aadhaar numbers written
-  with unusual spacing, and secrets under non-standard field names may not
-  match a pattern.
+- Names, addresses, unlabelled account numbers, ungrouped Aadhaar
+  numbers, and secrets under non-standard field names may not match a
+  pattern.
 - An AI agent following instructions can still make mistakes. Always
   review output before sharing it outside your team, exactly as you would
   review a hand-written RCA.

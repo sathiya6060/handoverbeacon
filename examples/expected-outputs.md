@@ -1,7 +1,7 @@
 # Expected outputs for the synthetic examples
 
-Both logs are synthetic. The PAN, card, mobile, UPI and token/password
-values planted in them are fake and exist to prove masking: every output
+All examples are synthetic. The PAN, card, mobile, UPI, email,
+Aadhaar, IFSC, account and token/password values planted in them are fake and exist to prove masking: every output
 below shows them as `[MASKED]`. `tests/masking_test.py` asserts none of
 the planted values leak into masked text or into this file.
 
@@ -92,6 +92,7 @@ previous update said investigating.
 - **Cascade:** second timeout failure at 09:16:05 — evidence: `2026-03-10 09:16:05 ERROR upi-service txn=UPI3002 status=FAILED amount=1250.00 reason=BANK_TIMEOUT mobile=[MASKED]`
 - **Timeline:**
   - 09:15:11 — bank response slow (8200ms) — evidence: `2026-03-10 09:15:11 WARN  upi-service bank response slow rtt=8200ms txn=UPI3001`
+  - 09:17:05 — KYC check line quoted masked — evidence: `2026-03-10 09:17:05 WARN  upi-service kyc check aadhaar=[MASKED] ifsc=[MASKED] account=[MASKED] email=[MASKED]`
   - 09:18:44 — payments succeeding again — evidence: `2026-03-10 09:18:44 INFO  upi-service txn=UPI3003 status=SUCCESS amount=499.00`
 - **Failed transactions:** 2 distinct transaction ids (UPI3001 retry not double-counted)
 - **Money impact:** ₹2,000 (750 + 1,250, from explicit amount fields)

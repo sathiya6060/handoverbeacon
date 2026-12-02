@@ -34,6 +34,8 @@ PLANTED_SECRETS = [
     "PQRST6789K", "FakePass123", "anotherfake@oktestupi", "8765432109",
     "testpayer@okfakeupi", "7654321098", "LMNOP3456Q",
     "tok_test_1a2b3c4d", "6543210987", "fakepayer@oktestpay",
+    "2345 6789 0123", "TEST0123456", "123456789012",
+    "fake.customer@example.com",
 ]
 
 results = []
@@ -56,9 +58,17 @@ def main():
     check("+91 mobile masked", "9812345670" not in mask("call +91 9812345670 now"))
     check("Bearer token masked", "abc.def.ghi" not in mask("Authorization: Bearer abc.def.ghi"))
     check("api_key masked", "xyz123" not in mask("api_key=xyz123"))
+    check("grouped card fully masked (no aadhaar overlap leak)", mask("card 4111 1111 1111 1111 end") == "card [MASKED] end")
     check("dash-separated card masked", "4111-1111-1111-1111" not in mask("card 4111-1111-1111-1111 end"))
+    check("aadhaar grouped masked", "2345" not in mask("aadhaar 2345-6789-0123 end"))
+    check("ifsc masked", "TEST0123456" not in mask("ifsc=TEST0123456 end"))
+    check("labelled account masked", "123456789012" not in mask("acct: 123456789012 end"))
+    check("a/c masked", "123456789012" not in mask("a/c=123456789012 end"))
+    check("email masked", "fake.customer@example.com" not in mask("mail fake.customer@example.com end"))
     plain = "2026-01-15 02:11:20 amount=499.00 txn=TXN1001 pool active=50"
     check("timestamps/amounts/txn ids untouched", mask(plain) == plain)
+    plain2 = "2026-03-10 09:15:40 amount=1250.00 txn=UPI3002 rtt=8200ms status=502"
+    check("date/time/amount/txn untouched (aadhaar/ifsc fp)", mask(plain2) == plain2)
     check("masking idempotent", mask(masked) == masked)
     passed = sum(1 for _, ok in results if ok)
     print(f"\n{passed} passed, {len(results)-passed} failed")
