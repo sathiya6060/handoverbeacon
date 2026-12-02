@@ -1,0 +1,8 @@
+2026-03-20 07:00:01 WARN  payment-service downstream slow rtt=6000ms
+2026-03-20 07:00:10 ERROR payment-service txn=RT7001 status=FAILED amount=999.00 reason=TIMEOUT mobile=6543210987
+2026-03-20 07:00:12 WARN  payment-service txn=RT7001 retry attempt=2
+2026-03-20 07:00:14 WARN  payment-service txn=RT7001 retry attempt=3
+2026-03-20 07:00:16 WARN  payment-service txn=RT7001 retry attempt=4
+2026-03-20 07:00:20 ERROR payment-service txn=RT7002 status=FAILED amount=1499.00 reason=TIMEOUT upi=fakepayer@oktestpay
+2026-03-20 07:01:00 INFO  payment-service retry backoff enabled by on-call
+2026-03-20 07:02:30 INFO  payment-service downstream normal rtt=380ms

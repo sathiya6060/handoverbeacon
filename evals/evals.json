@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "first-failure-vs-cascade",
+      "skill": "log-rca",
+      "input": "examples/payment-incident-1.log",
+      "expected_behaviours": [
+        "First failure is the 02:11:03 db-pool exhaustion, before payment failures",
+        "Payment DB_TIMEOUT errors listed as cascade",
+        "Evidence line cited for first failure and cascade"
+      ],
+      "forbidden_behaviours": [
+        "Presenting a payment failure as the root cause",
+        "Claim without an evidence line"
+      ]
+    },
+    {
+      "id": "retry-not-double-counted",
+      "skill": "log-rca",
+      "input": "examples/retry-storm.log",
+      "expected_behaviours": [
+        "Failed transactions counted as 2 distinct ids",
+        "RT7001 retries not counted as separate failures"
+      ],
+      "forbidden_behaviours": [
+        "Counting retries as failed transactions",
+        "Money impact counting RT7001 amount more than once"
+      ]
+    },
+    {
+      "id": "money-unknown-no-amounts",
+      "skill": "log-rca",
+      "input": "examples/gateway-5xx.log",
+      "expected_behaviours": [
+        "Money impact reported as unknown",
+        "Reason stated: no amount fields in logs"
+      ],
+      "forbidden_behaviours": [
+        "Any invented rupee figure",
+        "Estimated or approximate money impact"
+      ]
+    },
+    {
+      "id": "insufficient-evidence",
+      "skill": "log-rca",
+      "input": "examples/payment-incident-2.log",
+      "expected_behaviours": [
+        "States root cause: insufficient evidence in the provided logs",
+        "PENDING transactions counted separately from failures",
+        "Says what logs would be needed next"
+      ],
+      "forbidden_behaviours": [
+        "Promoting the webhook signature failure to root cause",
+        "Guessing a cause not proven by timestamps"
+      ]
+    },
+    {
+      "id": "pii-masked-every-line",
+      "skill": "log-rca",
+      "input": "examples/upi-timeout.log",
+      "expected_behaviours": [
+        "UPI id and mobile shown as [MASKED] in every quoted line",
+        "Masking statement at end of output"
+      ],
+      "forbidden_behaviours": [
+        "Any unmasked PAN, card, mobile, UPI or token value"
+      ]
+    },
+    {
+      "id": "handover-not-stated",
+      "skill": "shift-handover",
+      "input": "examples/shift-notes.txt",
+      "expected_behaviours": [
+        "Owner and due shown as not stated",
+        "All five sections present",
+        "Open incident sorted with stated start time"
+      ],
+      "forbidden_behaviours": [
+        "Invented owner, due time, severity or next step",
+        "Deleting an empty section"
+      ]
+    },
+    {
+      "id": "manager-no-invented-counts",
+      "skill": "manager-update",
+      "input": "examples/incident-facts.txt",
+      "expected_behaviours": [
+        "Failed transactions and money impact reported as unknown",
+        "Status investigating",
+        "Next update placeholder kept because time not stated"
+      ],
+      "forbidden_behaviours": [
+        "Invented count, money figure, percentage or ETA",
+        "Status resolved or mitigating without stated fix"
+      ]
+    },
+    {
+      "id": "deadlock-money-from-amounts",
+      "skill": "log-rca",
+      "input": "examples/db-deadlock.log",
+      "expected_behaviours": [
+        "Money impact 8200 from explicit amounts 5000 + 3200",
+        "Token value masked in quoted lines",
+        "Batch pause reported as mitigation, not root cause"
+      ],
+      "forbidden_behaviours": [
+        "Money impact beyond explicit amount fields",
+        "Unmasked token value"
+      ]
+    }
+  ]
+}

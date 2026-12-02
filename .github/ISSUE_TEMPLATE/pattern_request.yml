@@ -1,0 +1,29 @@
+name: Pattern request
+description: A payment-failure pattern, log format or masking edge case to add
+title: "[pattern] "
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Synthetic examples only. Never paste real customer data, real
+        production logs, or real PAN/card/mobile/UPI/secret values.
+  - type: input
+    id: pattern
+    attributes:
+      label: Pattern
+      description: e.g. settlement batch delay, callback stuck at PENDING, retry storm
+    validations: {required: true}
+  - type: textarea
+    id: example
+    attributes: {label: Synthetic example log lines, render: text}
+    validations: {required: true}
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected output
+      description: What should the skill conclude, and which evidence lines prove it?
+    validations: {required: true}
+  - type: textarea
+    id: why
+    attributes: {label: Why it matters}

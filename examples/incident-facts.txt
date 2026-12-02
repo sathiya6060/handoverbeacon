@@ -1,0 +1,4 @@
+Incident facts (synthetic): Card payments failing since 14:05, gateway
+returning errors. Failed transaction count not yet counted. Money impact
+not calculated. Team investigating; no fix deployed yet. Next update
+time not decided. This is the first update.

@@ -6,6 +6,8 @@
 [![Masking tests](https://github.com/sathiya6060/handoverbeacon/actions/workflows/test.yml/badge.svg)](https://github.com/sathiya6060/handoverbeacon/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
+![demo](logo/demo.gif)
+
 Agent skills for production support engineers and SRE teams, built for
 Claude Code, Codex and Cursor. If your on-call work means incident
 management, log analysis, RCA and root cause analysis on banking and
@@ -29,14 +31,34 @@ instead of inventing a root cause.
 | Invents a money figure | ₹ impact only from explicit amounts, else `unknown` |
 | Free-form handover, things buried | Fixed format every shift: open, watch, owners |
 
+## Who this is for / not for
+
+For: production support engineers and SREs on banking/payment systems
+who write handovers, manager updates and RCAs under time pressure.
+Not for: replacing your observability stack, or analysing logs you are
+not allowed to share with an AI agent.
+
 ## Install
 
-```bash
-npx skills add sathiya6060/handoverbeacon
-```
+| Host | Command | Status |
+|---|---|---|
+| Any host via skills CLI | `npx skills add sathiya6060/handoverbeacon` | Tested — installs all 3 skills |
+| Claude Code | `npx skills add sathiya6060/handoverbeacon` | Should work, not yet verified |
+| Codex | `npx skills add sathiya6060/handoverbeacon` | Should work, not yet verified |
+| Cursor | `npx skills add sathiya6060/handoverbeacon` | Should work, not yet verified |
 
 Then just talk to your agent: "write my shift handover from these notes",
 "draft a manager update for this incident", "do an RCA on this log".
+
+## Limits
+
+- Pattern-based masking is a safety net, not a guarantee — review output
+  before sharing (see [`SECURITY.md`](SECURITY.md)).
+- No log collection, dashboards or alerting; it works on logs/notes you
+  paste into your agent session.
+- Money impact and counts are only as good as the fields in your input;
+  absent data is reported as `unknown`, never estimated.
+- Planned work: see [ROADMAP.md](ROADMAP.md).
 
 ## The 3 skills
 
@@ -98,9 +120,10 @@ and payment production support, written down as agent skills.
 
 ## Contributing
 
-New payment-failure patterns and masking edge cases are welcome — see the
-issue templates. Every pattern needs a synthetic example; never paste real
-customer data or real logs into an issue.
+New payment-failure patterns and masking edge cases are welcome — see
+[CONTRIBUTING.md](CONTRIBUTING.md) and the issue templates. Every pattern
+needs a synthetic example; never paste real customer data or real logs
+into an issue.
 
 ⭐ If this saves you time on shift, a star helps other support engineers
 find it.

@@ -1,0 +1,35 @@
+name: Bug report
+description: A skill produced wrong, invented or unmasked output
+title: "[bug] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Synthetic examples only. Never paste real customer data, real
+        production logs, or real PAN/card/mobile/UPI/secret values.
+  - type: dropdown
+    id: skill
+    attributes:
+      label: Which skill
+      options: [shift-handover, manager-update, log-rca]
+    validations: {required: true}
+  - type: textarea
+    id: input
+    attributes: {label: Input you gave (synthetic), render: text}
+    validations: {required: true}
+  - type: textarea
+    id: output
+    attributes: {label: Output you got, render: text}
+    validations: {required: true}
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What was wrong
+      description: e.g. invented a money figure, missed masking, wrong first failure
+    validations: {required: true}
+  - type: input
+    id: host
+    attributes:
+      label: Agent host
+      description: Claude Code / Codex / Cursor / other, and version if known

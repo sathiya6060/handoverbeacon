@@ -1,0 +1,6 @@
+2026-03-18 23:40:05 INFO  settlement-service batch started id=BATCH77
+2026-03-18 23:41:12 ERROR db deadlock detected txn=STL6001 table=accounts
+2026-03-18 23:41:12 ERROR settlement-service txn=STL6001 status=FAILED amount=5000.00 reason=DEADLOCK
+2026-03-18 23:41:40 ERROR db deadlock detected txn=STL6002 table=accounts
+2026-03-18 23:41:40 ERROR settlement-service txn=STL6002 status=FAILED amount=3200.00 reason=DEADLOCK token=tok_test_1a2b3c4d
+2026-03-18 23:43:00 INFO  settlement-service batch paused by on-call

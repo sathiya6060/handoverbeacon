@@ -3,7 +3,7 @@
 All notable changes to this project are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [1.0.0] - Unreleased
+## [0.1.0] - 2026-12-02
 
 ### Added
 - `shift-handover` skill — fixed-format shift handover (open incidents by
@@ -22,3 +22,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   of the planted PAN/card/mobile/UPI/token values; run in CI on push/PR.
 - `SECURITY.md` (no-network promise, masking scope and limits, version
   pinning) and `docs/company-approval-summary.md` one-pager.
+- Masking rules moved to single source `skills/log-rca/masking-rules.md`;
+  the test parses patterns from it.
+- `evals/evals.json` (8 behaviour cases) + structure check in CI.
+- More synthetic examples: UPI timeout, gateway 5xx, Java NPE, DB
+  deadlock, retry storm, shift notes, incident facts.
+- README: install table with verification status, who-for/not-for,
+  limits, roadmap link, demo placeholder.
+- `ROADMAP.md`, `CONTRIBUTING.md`, PR template, YAML issue forms,
+  markdown link check in CI.

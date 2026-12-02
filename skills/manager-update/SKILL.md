@@ -45,7 +45,7 @@ service that talks to banks)", not just "PG timeout spike").
    resolved. Use the one the input supports. "Fix deployed, watching
    errors" = monitoring, not resolved.
 4. **Mask PII before output.** PAN, card numbers, mobile numbers, UPI ids,
-   tokens/passwords/secrets become `[MASKED]`, even if pasted raw.
+   tokens/passwords/secrets become `[MASKED]` (patterns: `skills/log-rca/masking-rules.md`), even if pasted raw.
 5. **No blame, no names of individuals** unless the input names an owner
    for an action; teams are fine ("payments team is on it").
 6. **Next update time is mandatory in the template.** If not stated, the

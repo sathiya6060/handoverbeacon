@@ -50,8 +50,8 @@ so the next shift knows it was checked, not forgotten.
    time are stated, show the age. Otherwise omit the age — never estimate.
 4. **Mask PII before output.** Replace PAN (e.g. `ABCDE1234F`), card numbers
    (13–19 digits), Indian mobile numbers, UPI ids, and token/password/secret
-   values with `[MASKED]`. Masking happens even if the user pasted the raw
-   value into the notes.
+   values with `[MASKED]` (patterns: `skills/log-rca/masking-rules.md`).
+   Masking happens even if the user pasted the raw value into the notes.
 5. **No new advice.** Do not add recommended actions, root causes or
    next steps that are not in the input. Pending actions come from the
    input only.

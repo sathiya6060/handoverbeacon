@@ -1,0 +1,6 @@
+2026-03-12 18:02:10 INFO  api-gateway route=/pay health ok
+2026-03-12 18:03:01 ERROR api-gateway upstream=payment-service status=502 txn=GW4001
+2026-03-12 18:03:04 ERROR api-gateway upstream=payment-service status=503 txn=GW4002 pan=LMNOP3456Q
+2026-03-12 18:03:09 ERROR payment-service connection refused port=8080
+2026-03-12 18:05:30 INFO  ops payment-service restarted
+2026-03-12 18:06:02 INFO  api-gateway route=/pay status=200 txn=GW4003

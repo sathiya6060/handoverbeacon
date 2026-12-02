@@ -1,0 +1,9 @@
+2026-03-15 11:20:01 INFO  order-service started version=1.4.2
+2026-03-15 11:21:33 ERROR order-service request failed txn=ORD5001
+java.lang.NullPointerException: Cannot invoke "String.length()" because "couponCode" is null
+    at com.example.order.CouponService.apply(CouponService.java:87)
+    at com.example.order.OrderController.create(OrderController.java:54)
+2026-03-15 11:21:34 ERROR order-service request failed txn=ORD5002
+java.lang.NullPointerException: Cannot invoke "String.length()" because "couponCode" is null
+    at com.example.order.CouponService.apply(CouponService.java:87)
+2026-03-15 11:22:10 INFO  order-service request ok txn=ORD5003

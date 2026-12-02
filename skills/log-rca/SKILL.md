@@ -19,10 +19,10 @@ missing, not assumed.
 
 ## Method (in this order)
 
-1. **Mask first.** Before analysing or quoting anything, mask PAN
-   (`ABCDE1234F` pattern), card numbers (13–19 digits), Indian mobile
-   numbers, UPI ids, and token/password/secret values as `[MASKED]`.
-   Evidence lines are quoted only in masked form.
+1. **Mask first.** Before analysing or quoting anything, apply every
+   pattern in [`masking-rules.md`](masking-rules.md) (PAN, card numbers,
+   Indian mobile numbers, UPI ids, token/password/secret values) as
+   `[MASKED]`. Evidence lines are quoted only in masked form.
 2. **Sort by timestamp.** Lines without a parseable timestamp keep their
    relative order and are flagged `time not stated`.
 3. **Find the first failure:** the earliest ERROR/FATAL (or explicit failure
@@ -95,5 +95,5 @@ missing, not assumed.
 
 ## Example
 
-See `examples/` in this repo: two synthetic payment incident logs with
+See `examples/` in this repo: synthetic incident logs with
 expected RCA output, including planted fake PII that must come out masked.
