@@ -1,0 +1,72 @@
+---
+name: manager-update
+description: Write a plain-English incident update for managers from incident facts, logs or a timeline. Use when a production support engineer or SRE must send a status update during an incident, escalate to management, or answer "what is the impact and when is the next update". Covers impact, current status, what changed since the last update, and next update time — with no invented money figures or counts.
+---
+
+# Manager Update
+
+Managers do not need error codes; they need impact, status, change and the
+next update time. This skill converts incident facts into that update —
+and refuses to invent the numbers managers ask for.
+
+## Input
+
+Incident facts in any form: timeline, log excerpts, RCA notes, previous
+update text, chat summary. If a previous update is provided, use it for the
+"what changed" section; if not, say so.
+
+## Output format (always exactly this)
+
+```markdown
+**Incident update — <service/issue in plain words>**
+- **Impact:** <who/what is affected, since when — only as stated>
+- **Current status:** <investigating / mitigating / monitoring / resolved — only if stated; else "not stated">
+- **What changed since last update:** <changes since the previous update; if no previous update was provided, write "First update.">
+- **Next update:** <time if stated, else "not stated — set a time before sending">
+```
+
+Keep the whole update under 120 words. One fact per line. No jargon without
+a plain-English explanation in the same line (write "payment gateway (the
+service that talks to banks)", not just "PG timeout spike").
+
+## Hard rules
+
+1. **No invented numbers.** Money impact (₹ or any currency), failed
+   transaction counts, affected-user counts, percentages and ETAs appear
+   only if the input states them explicitly. If a manager would want a
+   number that is not in the input, write `unknown` — e.g. "Failed
+   transactions: unknown (not yet counted)". Never estimate, never round a
+   guess into a fact, never carry a number over from a previous incident.
+2. **Evidence-based.** Every claim must trace to the input. If the input
+   says "timeouts started 01:10", the update may say "since 01:10". It may
+   not say "caused by the database" unless the input states that cause.
+   Suspected causes are labelled `suspected, not confirmed`.
+3. **Status words are closed set:** investigating, mitigating, monitoring,
+   resolved. Use the one the input supports. "Fix deployed, watching
+   errors" = monitoring, not resolved.
+4. **Mask PII before output.** PAN, card numbers, mobile numbers, UPI ids,
+   tokens/passwords/secrets become `[MASKED]`, even if pasted raw.
+5. **No blame, no names of individuals** unless the input names an owner
+   for an action; teams are fine ("payments team is on it").
+6. **Next update time is mandatory in the template.** If not stated, the
+   placeholder above stays — it is a prompt to the sender, not a fact.
+
+## Example
+
+Input: "UPI payments failing since 02:15, bank timeout errors. 340 failed
+txns counted so far. Amount not calculated yet. Team restarted the gateway
+connector at 02:40, failures reduced but not zero. Next update 03:15.
+Previous update said investigating."
+
+Output:
+
+```markdown
+**Incident update — UPI payments failing**
+- **Impact:** UPI payments failing since 02:15 due to bank timeout errors. 340 failed transactions counted so far; money impact unknown (not yet calculated).
+- **Current status:** Mitigating — gateway connector restarted at 02:40, failures reduced but not zero.
+- **What changed since last update:** Moved from investigating to mitigating; connector restart done, failure rate down.
+- **Next update:** 03:15
+```
+
+Note: the ₹ figure is reported as unknown because the input did not state
+one. That honesty is the feature.

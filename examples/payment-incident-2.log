@@ -1,0 +1,6 @@
+2026-02-03 14:02:11 INFO  callback-service listening port=8443
+2026-02-03 14:05:37 WARN  callback-service txn=TXN2001 status=PENDING age=600s callback not received
+2026-02-03 14:06:02 WARN  callback-service txn=TXN2002 status=PENDING age=540s callback not received pan=PQRST6789K
+2026-02-03 14:07:48 ERROR callback-service webhook signature verification failed txn=TXN2003 password=FakePass123
+2026-02-03 14:08:15 WARN  callback-service txn=TXN2004 status=PENDING age=420s upi=anotherfake@oktestupi mobile=8765432109
+2026-02-03 14:10:00 INFO  callback-service heartbeat ok

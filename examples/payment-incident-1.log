@@ -1,0 +1,12 @@
+2026-01-15 02:08:14 INFO  payment-service heartbeat ok pool active=42 idle=8
+2026-01-15 02:10:47 WARN  db-pool wait queue growing active=50 idle=0 waiting=12
+2026-01-15 02:11:03 ERROR db-pool connection wait timeout after 30000ms pool exhausted
+2026-01-15 02:11:20 ERROR payment-service txn=TXN1001 status=FAILED amount=499.00 reason=DB_TIMEOUT pan=ABCDE1234F
+2026-01-15 02:11:35 ERROR payment-service txn=TXN1002 status=FAILED amount=1250.00 reason=DB_TIMEOUT card=4111111111111111
+2026-01-15 02:12:02 ERROR payment-service txn=TXN1003 status=FAILED amount=299.00 reason=DB_TIMEOUT upi=fakeuser@oktestbank mobile=9812345670
+2026-01-15 02:12:19 WARN  payment-service txn=TXN1001 retry attempt=2
+2026-01-15 02:12:40 ERROR payment-service txn=TXN1004 status=FAILED amount=2000.00 reason=DB_TIMEOUT token=tok_live_9f8e7d6c5b4a
+2026-01-15 02:13:05 ERROR payment-service txn=TXN1005 status=FAILED amount=750.00 reason=DB_TIMEOUT card=4111 1111 1111 1111
+2026-01-15 02:14:31 INFO  ops connector restarted by on-call
+2026-01-15 02:15:02 INFO  payment-service txn=TXN1006 status=SUCCESS amount=899.00
+2026-01-15 02:16:44 INFO  db-pool recovered active=18 idle=32 waiting=0

@@ -1,2 +1,99 @@
-# handoverbeacon
-Agent skills for production support: shift handover, manager updates, log RCA and payment-failure analysis with PII masking — for Claude Code, Codex and Cursor.
+# Handoverbeacon
+
+![Handoverbeacon logo](logo/logo.png)
+
+[![skills.sh](https://skills.sh/b/sathiya6060/handoverbeacon)](https://skills.sh/sathiya6060/handoverbeacon)
+[![Masking tests](https://github.com/sathiya6060/handoverbeacon/actions/workflows/test.yml/badge.svg)](https://github.com/sathiya6060/handoverbeacon/actions/workflows/test.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+Agent skills for production support engineers and SRE teams, built for
+Claude Code, Codex and Cursor. If your on-call work means incident
+management, log analysis, RCA and root cause analysis on banking and
+payment systems, these skills turn raw logs and shift notes into a shift
+handover, a manager update and an evidence-first payment failure RCA —
+with PII masking applied before anything is quoted.
+
+**One-line pitch:** plain AI chat guesses; these skills cite the log line
+behind every claim, mask PAN/card/mobile/UPI/token values, report money
+impact only from explicit amounts, and say "insufficient evidence"
+instead of inventing a root cause.
+
+## Install
+
+```bash
+npx skills add sathiya6060/handoverbeacon
+```
+
+Then just talk to your agent: "write my shift handover from these notes",
+"draft a manager update for this incident", "do an RCA on this log".
+
+## The 3 skills
+
+| Skill | Use it when | What you get |
+|---|---|---|
+| `shift-handover` | Every shift end — the daily must-use | Fixed-format handover: open incidents oldest first, watch list, pending actions with owner, silences expiring. Unknown fields say `not stated`, never invented. |
+| `manager-update` | Every incident update to management | Plain-English impact, current status, what changed since last update, next update time. No invented ₹ figures or counts — `unknown` when not counted. |
+| `log-rca` | Payment/banking log analysis after an incident | First failure vs cascade, timeline with evidence lines, failed transaction count, money impact only from explicit amounts, masking review before output. |
+
+## Sample output
+
+From the synthetic log in [`examples/payment-incident-1.log`](examples/payment-incident-1.log)
+(full expected outputs in [`examples/expected-outputs.md`](examples/expected-outputs.md)):
+
+```markdown
+# RCA — payment-service payment failures
+- **First failure:** 02:11:03 — database connection pool exhausted — evidence: `2026-01-15 02:11:03 ERROR db-pool connection wait timeout after 30000ms pool exhausted`
+- **Cascade:** payment transactions failing with DB_TIMEOUT after the pool exhausted
+- **Failed transactions:** 5 distinct transaction ids (retry not double-counted)
+- **Money impact:** ₹4,798 (from explicit amount fields on the 5 failed transactions)
+- **Likely cause:** database connection pool exhaustion (confidence: high)
+Masking: PII patterns masked in all quoted lines.
+```
+
+And when the logs don't prove a cause, you get honesty instead of a guess:
+
+```markdown
+- **Money impact:** unknown (no amount fields in the provided logs)
+- **Likely cause:** Root cause: insufficient evidence in the provided logs.
+```
+
+## Trust, by design
+
+Production logs contain customer data. This pack is built so a support
+lead can defend using it:
+
+- **Masking tests, published.** [`tests/masking_test.py`](tests/masking_test.py)
+  plants fake PAN, card, mobile, UPI and token/password values in the
+  example logs and asserts zero leaks after masking. CI runs it on every
+  push and pull request.
+- **Evidence rule.** Every RCA claim cites the masked log line that proves
+  it. No line, no claim.
+- **Honest numbers.** Money impact comes only from explicit amount fields,
+  deduplicated by transaction id. Absent amounts = `unknown`, never an
+  estimate.
+- **No network.** The skills are auditable markdown — no scripts phoning
+  home, no log upload, nothing leaves your agent session. See
+  [`SECURITY.md`](SECURITY.md), and
+  [`docs/company-approval-summary.md`](docs/company-approval-summary.md)
+  if you need a one-pager for compliance.
+- **Fixed formats.** Handover and manager update look the same every
+  time, so nothing gets buried at 2 AM.
+
+## Author
+
+Built by Sathiyaseelan S — 5 years Java Production Support, including
+NSE and NPCI Bharat BillPay. These are the workflows from real banking
+and payment production support, written down as agent skills.
+
+## Contributing
+
+New payment-failure patterns and masking edge cases are welcome — see the
+issue templates. Every pattern needs a synthetic example; never paste real
+customer data or real logs into an issue.
+
+⭐ If this saves you time on shift, a star helps other support engineers
+find it.
+
+## License
+
+MIT — see [LICENSE](LICENSE).

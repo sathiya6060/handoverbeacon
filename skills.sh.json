@@ -1,0 +1,1 @@
+{"$schema":"https://skills.sh/schemas/skills.sh.json","groupings":[{"description":"Daily must-use skills for production support and on-call engineers: shift handover, manager updates and evidence-first log RCA with PII masking.","skills":["shift-handover","manager-update","log-rca"],"title":"Production Support"}]}
