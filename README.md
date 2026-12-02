@@ -18,6 +18,17 @@ behind every claim, mask PAN/card/mobile/UPI/token values, report money
 impact only from explicit amounts, and say "insufficient evidence"
 instead of inventing a root cause.
 
+## How it works
+
+![How Handoverbeacon works](logo/how-it-works.png)
+
+| Before (plain AI chat) | After (Handoverbeacon) |
+|---|---|
+| Guesses a root cause | First failure vs cascade, evidence line per claim |
+| Quotes PAN/card/mobile as-is | PII masked before output, zero-leak tests in CI |
+| Invents a money figure | ₹ impact only from explicit amounts, else `unknown` |
+| Free-form handover, things buried | Fixed format every shift: open, watch, owners |
+
 ## Install
 
 ```bash
