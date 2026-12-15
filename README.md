@@ -102,10 +102,16 @@ Production logs contain customer data. This pack is built so a support
 lead can defend using it:
 
 - **Masking tests, published.** [`tests/masking_test.py`](tests/masking_test.py)
-  plants fake PAN, card, mobile, UPI, email, Aadhaar, IFSC, account and
-  token/password values in the
-  example logs and asserts zero leaks after masking. CI runs it on every
-  push and pull request.
+  plants fake PAN, card, mobile, UPI, email, Aadhaar, IFSC and account
+  values in the example logs and asserts zero leaks after masking. CI
+  runs it on every push and pull request.
+- **Credentials stop the skill.** A token, password, secret, api key or
+  Bearer value is never masked, quoted or analysed: the skill stops and
+  tells you to rotate it. Fixtures in `examples/should-stop/` prove it.
+- **Honest evals.** `evals/run_evals.py` string-checks the published
+  expected outputs; it does not call a model, so it does not prove live
+  behaviour. See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the manual
+  live check.
 - **Evidence rule.** Every RCA claim cites the masked log line that proves
   it. No line, no claim.
 - **Honest numbers.** Money impact comes only from explicit amount fields,
@@ -121,9 +127,9 @@ lead can defend using it:
 
 ## Author
 
-Built by Sathiyaseelan S — 5 years Java Production Support, including
-NSE and NPCI Bharat BillPay. These are the workflows from real banking
-and payment production support, written down as agent skills.
+Built by Sathiyaseelan S — 5 years of Java production support in the
+banking domain. These are the workflows from real banking and payment
+production support, written down as agent skills.
 
 ## Contributing
 

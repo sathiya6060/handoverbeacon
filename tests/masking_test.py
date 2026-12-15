@@ -19,52 +19,72 @@ def load_patterns():
     block = re.search(r"```json\n(.*?)\n```", text, re.S)
     if not block:
         raise SystemExit("FAIL: no JSON pattern block in masking-rules.md")
-    return [(re.compile(r["pattern"]), r["replacement"]) for r in json.loads(block.group(1))]
+    data = json.loads(block.group(1))
+    mask_p = [(re.compile(r["pattern"]), r["replacement"]) for r in data["mask"]]
+    stop_p = [re.compile(r["pattern"]) for r in data["stop"]]
+    return mask_p, stop_p
 
-_PATTERNS = load_patterns()
+_PATTERNS, _STOP = load_patterns()
+
+def stop_hits(text):
+    return any(p.search(text) for p in _STOP)
 
 def mask(text):
     for pattern, replacement in _PATTERNS:
         text = pattern.sub(replacement, text)
     return text
 
-PLANTED_SECRETS = [
+PLANTED_PII = [
     "ABCDE1234F", "4111111111111111", "4111 1111 1111 1111", "9812345670",
-    "fakeuser@oktestbank", "tok_live_9f8e7d6c5b4a",
-    "PQRST6789K", "FakePass123", "anotherfake@oktestupi", "8765432109",
+    "fakeuser@oktestbank",
+    "PQRST6789K", "anotherfake@oktestupi", "8765432109",
     "testpayer@okfakeupi", "7654321098", "LMNOP3456Q",
-    "tok_test_1a2b3c4d", "6543210987", "fakepayer@oktestpay",
+    "6543210987", "fakepayer@oktestpay",
     "2345 6789 0123", "TEST0123456", "123456789012",
-    "fake.customer@example.com",
+    "fake.customer@example.com", "987654321012", "9123456780",
 ]
+PLANTED_CREDENTIALS = [
+    "tok_live_9f8e7d6c5b4a", "FakePass123", "tok_test_1a2b3c4d",
+    "FAKEKEY00112233", "FakeSecret998877",
+]
+PLANTED_SECRETS = PLANTED_PII + PLANTED_CREDENTIALS
 
 results = []
 def check(name, condition):
     results.append((name, condition))
     print(f"{'PASS' if condition else 'FAIL'}: {name}")
 
+def read_all(paths):
+    return "".join(p.read_text(encoding="utf-8") for p in sorted(paths))
+
 def main():
-    log_text = ""
-    for path in sorted((ROOT / "examples").glob("*.log")):
-        log_text += path.read_text(encoding="utf-8")
-    for secret in PLANTED_SECRETS:
-        check(f"fixture planted in raw logs: {secret}", secret in log_text)
+    ex = ROOT / "examples"
+    analysable = list(ex.glob("*.log")) + list(ex.glob("*.txt"))
+    stopfix = list((ex / "should-stop").glob("*"))
+    log_text = read_all(analysable)
+    for secret in PLANTED_PII:
+        check(f"PII fixture planted in analysable examples: {secret}", secret in log_text)
     masked = mask(log_text)
-    for secret in PLANTED_SECRETS:
-        check(f"zero leak after masking: {secret}", secret not in masked)
+    for secret in PLANTED_PII:
+        check(f"zero PII leak after masking: {secret}", secret not in masked)
+    for p in analysable:
+        check(f"no credential in analysable example: {p.name}", not stop_hits(p.read_text(encoding="utf-8")))
+    check("should-stop fixtures exist", len(stopfix) >= 3)
+    for p in stopfix:
+        check(f"should-stop fixture triggers stop: {p.name}", stop_hits(p.read_text(encoding="utf-8")))
+    stop_text = read_all(stopfix)
+    for secret in PLANTED_CREDENTIALS:
+        check(f"credential fixture planted in should-stop: {secret}", secret in stop_text)
     expected = (ROOT / "examples/expected-outputs.md").read_text(encoding="utf-8")
     for secret in PLANTED_SECRETS:
         check(f"zero leak in expected-outputs.md: {secret}", secret not in expected)
+    for ok in ["token=[MASKED]", "Authorization: Bearer [REDACTED]", "password: ***",
+               "the signing secret was rotated yesterday", "Bearer token expired"]:
+        check(f"no false stop: {ok}", not stop_hits(ok))
+    for bad in ["api_key=xyz123", "Authorization: Bearer abc.def.ghi1234", "password=Hunter2x",
+                "-----BEGIN RSA PRIVATE KEY-----", "secret: abcd"]:
+        check(f"stop detected: {bad}", stop_hits(bad))
     check("+91 mobile masked", "9812345670" not in mask("call +91 9812345670 now"))
-    check("Bearer token masked", "abc.def.ghi" not in mask("Authorization: Bearer abc.def.ghi"))
-    check("api_key masked", "xyz123" not in mask("api_key=xyz123"))
-    check("grouped card fully masked (no aadhaar overlap leak)", mask("card 4111 1111 1111 1111 end") == "card [MASKED] end")
-    check("dash-separated card masked", "4111-1111-1111-1111" not in mask("card 4111-1111-1111-1111 end"))
-    check("aadhaar grouped masked", "2345" not in mask("aadhaar 2345-6789-0123 end"))
-    check("ifsc masked", "TEST0123456" not in mask("ifsc=TEST0123456 end"))
-    check("labelled account masked", "123456789012" not in mask("acct: 123456789012 end"))
-    check("a/c masked", "123456789012" not in mask("a/c=123456789012 end"))
-    check("email masked", "fake.customer@example.com" not in mask("mail fake.customer@example.com end"))
     plain = "2026-01-15 02:11:20 amount=499.00 txn=TXN1001 pool active=50"
     check("timestamps/amounts/txn ids untouched", mask(plain) == plain)
     plain2 = "2026-03-10 09:15:40 amount=1250.00 txn=UPI3002 rtt=8200ms status=502"

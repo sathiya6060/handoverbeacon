@@ -1,0 +1,8 @@
+2026-04-02 10:00:05 INFO  payment-service heartbeat ok
+2026-04-02 10:01:10 ERROR payment-service txn=PAY8001 status=FAILED amount=500.00 currency=INR reason=GATEWAY_TIMEOUT
+2026-04-02 10:01:25 WARN  payment-service txn=PAY8001 retry attempt=2
+2026-04-02 10:01:31 INFO  payment-service txn=PAY8001 status=SUCCESS amount=500.00 currency=INR
+2026-04-02 10:02:00 ERROR payment-service txn=PAY8002 status=FAILED amount=1200.00 currency=INR reason=GATEWAY_TIMEOUT
+2026-04-02 10:02:40 WARN  payment-service txn=PAY8003 status=DECLINED amount=300.00 currency=INR reason=INSUFFICIENT_FUNDS
+2026-04-02 10:03:15 ERROR payment-service txn=PAY8004 status=FAILED amount=800.00 currency=INR reason=GATEWAY_TIMEOUT
+2026-04-02 10:04:00 INFO  payment-service heartbeat ok
