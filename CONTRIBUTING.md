@@ -10,4 +10,9 @@
   log lines and the expected output, then add the example + expected
   output in `examples/` in the same PR.
 - Masking patterns live only in `skills/log-rca/masking-rules.md`.
+- Credentials never get masked: they are `stop` patterns. Put them only
+  in `examples/should-stop/`, never in analysable examples.
+- `evals/run_evals.py` checks the published expected outputs, not a live
+  model. Before a release, run each `evals/evals.json` input through the
+  skill in your agent by hand and compare with `examples/expected-outputs.md`.
 - Update `CHANGELOG.md` in every PR that changes behaviour.

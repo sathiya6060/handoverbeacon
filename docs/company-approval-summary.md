@@ -9,8 +9,8 @@ Three open-source AI agent skills (MIT licensed) for production support
 work: `shift-handover` (shift handover notes), `manager-update` (incident
 updates for management) and `log-rca` (evidence-first root cause analysis
 of payment/banking logs). They run inside an AI agent the engineer already
-uses (Claude Code, Codex, Cursor). Author: Sathiyaseelan S, 5 years Java
-Production Support including NSE and NPCI Bharat BillPay.
+uses (Claude Code, Codex, Cursor). Author: Sathiyaseelan S, 5 years of Java
+production support in the banking domain.
 
 ## Data handling
 
@@ -26,11 +26,14 @@ Production Support including NSE and NPCI Bharat BillPay.
 ## PII protection
 
 - Every skill instructs masking before output: Indian PAN, card numbers
-  (13–19 digits), Indian mobile numbers, UPI ids, and token/password/
-  secret values are replaced with `[MASKED]` in anything quoted.
+  (13–19 digits), Indian mobile numbers and UPI ids are replaced with
+  `[MASKED]` in anything quoted. Token, password, secret, api key and
+  Bearer values are never masked: the skill stops and asks the engineer
+  to rotate the value and re-share without it.
 - Published proof: `tests/masking_test.py` plants fake PAN/card/mobile/
-  UPI/token values in synthetic example logs and asserts zero leaks after
-  masking; CI runs it on every change.
+  UPI values in synthetic example logs and asserts zero leaks after
+  masking, and checks that credential fixtures trigger the stop; CI runs
+  it on every change.
 - Honest limit: masking is pattern-based. Free-text names/addresses or
   secrets under unusual field names may not match. Engineers must review
   output before sharing, as with any hand-written report.
@@ -48,7 +51,7 @@ Production Support including NSE and NPCI Bharat BillPay.
 ## Review and pinning
 
 - Full review = reading three short markdown files plus `SECURITY.md`.
-- Pin the reviewed version (e.g. `@v1.0.0`) and review diffs before
+- Pin the reviewed version (e.g. `@v0.1.0`) and review diffs before
   upgrading.
 
 ## What approval is being asked for

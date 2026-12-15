@@ -39,8 +39,12 @@ patterns, for:
 - Aadhaar numbers grouped 4-4-4 (space or dash)
 - IFSC codes
 - Bank account numbers when labelled (`account=`, `acct=`, `a/c=`)
-- `token=`, `password=`, `secret=`, `api_key=`, `authorization=` values,
-  including `Bearer` tokens
+
+Credentials are handled differently: `token=`, `password=`, `secret=`,
+`api_key=`, `authorization=` values, `Bearer` tokens and private-key
+headers are never masked. The skill stops, does not analyse or repeat
+the value, and tells you to rotate it (a masked credential was still
+pasted into the tool). Patterns: `skills/log-rca/masking-rules.md`.
 
 ### Masking limits — read this
 
@@ -62,7 +66,7 @@ For team or company use, pin the version you reviewed instead of tracking
 the latest commit:
 
 ```bash
-npx skills add sathiya6060/handoverbeacon@v1.0.0
+npx skills add sathiya6060/handoverbeacon@v0.1.0
 ```
 
 Review the diff before upgrading. The skills are markdown, so a review is

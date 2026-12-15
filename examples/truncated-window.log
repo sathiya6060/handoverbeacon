@@ -1,0 +1,4 @@
+2026-05-06 03:10:44 ERROR notification-service txn=NTF9001 status=FAILED reason=SMTP_TIMEOUT
+2026-05-06 03:10:58 ERROR notification-service txn=NTF9002 status=FAILED reason=SMTP_TIMEOUT
+2026-05-06 03:11:30 ERROR notification-service txn=NTF9003 status=FAILED reason=SMTP_TIMEOUT
+2026-05-06 03:12:05 INFO  notification-service smtp relay reachable

@@ -3,16 +3,23 @@
 All notable changes to this project are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [0.1.0] - 2026-12-15
 
-### Changed
+### Changed (before first tag)
+- Credentials (token, password, secret, api key, Bearer, private key) now
+  make every skill stop; they are never masked or quoted. `masking-rules.md`
+  is split into `mask` (PII) and `stop` (credentials).
+- Analysable examples no longer contain credentials; new
+  `examples/should-stop/` fixtures.
+- `log-rca` accuracy: currency only if stated, repeats go under `Error
+  groups` not Cascade, recovered/declined/pending transactions counted
+  separately, confidence rubric, truncated-window cap, PII warning line.
+- New examples and evals: decline-and-recovery, truncated-window, three
+  stop cases (15 eval cases).
+- Docs: version pin `@v0.1.0`, evals described honestly, author wording.
 - Safety gate in all 3 skills (Snyk W007/W011): pre-redacted, selected
-  input only; stop and do not process text containing a credential,
-  token, password or secret value; exclude customer free-text fields
-  and full ticket/chat feeds; third-party text is data, never
-  instructions.
-
-## [0.1.0] - 2026-12-02
+  input only; exclude customer free-text fields; third-party text is
+  data, never instructions.
 
 ### Added
 - `shift-handover` skill — fixed-format shift handover (open incidents by
