@@ -1,6 +1,9 @@
 # Masking and stop rules (single source of truth)
 
-`tests/masking_test.py` parses the JSON block below and applies exactly
+This file is the canonical copy. `skills/shift-handover/masking-rules.md`
+and `skills/manager-update/masking-rules.md` are byte-identical copies so
+each skill works when installed on its own; `tests/masking_test.py`
+fails if they drift. `tests/masking_test.py` parses the JSON block below and applies exactly
 these patterns, so the test and the skills cannot drift apart. Edit
 patterns here only.
 
@@ -13,9 +16,14 @@ still means the credential was pasted into the AI tool, so it must be
 treated as exposed and rotated. Placeholders such as `token=[MASKED]`,
 `[REDACTED]` or `***` do not trigger a stop.
 
-Stop triggers: token / password / passwd / secret / api key /
-authorization assignments with a real value, `Bearer <token>`, and
-private-key headers.
+Stop triggers: token / password / passwd / pwd / secret / api key /
+authorization / private-key assignments with a real value (also with
+prefixes like `access_token`, `client_secret`, and quoted JSON keys like
+`"password": "..."`), `Bearer <token>`, private-key headers, well-known
+credential formats (JWT, AWS access key, GitHub token, `sk-` key,
+`tok_live_`/`tok_test_`), and `scheme://user:password@host` URLs.
+Detection is conservative: a word like `token: expired` may stop
+unnecessarily; that is the safe side.
 
 ## Mask (PII): replaced with `[MASKED]`
 
@@ -69,16 +77,24 @@ Indian mobile.
   ],
   "stop": [
     {
-      "name": "credential assignment (token/password/secret/api-key/authorization = value)",
-      "pattern": "(?i)\\b(token|password|passwd|secret|api[_-]?key|authorization)\\s*[:=]\\s*(?!(?:Bearer\\s+)?(?:\\[[A-Za-z ]+\\]|\\*{3,}))\\S+"
+      "name": "credential assignment (token/password/pwd/secret/api-key/authorization/private-key = value; prefixes like access_ and client_, quoted JSON keys)",
+      "pattern": "(?i)(?:\\b|_)(token|password|passwd|pwd|secret|api[_-]?key|authorization|private[_-]?key)[\\\"']?[ \\t]*[:=][ \\t]*[\\\"']?(?!(?:Bearer\\s+|Basic\\s+)?(?:\\[[A-Za-z ]+\\]|\\*{3,}|<[^>\\n]*>))\\S+"
     },
     {
       "name": "Bearer token",
-      "pattern": "(?i)\\bBearer\\s+(?!\\[[A-Za-z ]+\\]|\\*{3,})[A-Za-z0-9._~+/=-]{8,}"
+      "pattern": "(?i)\\bBearer\\s+(?!\\[[A-Za-z ]+\\]|\\*{3,}|<)[A-Za-z0-9._~+/=-]{8,}"
     },
     {
       "name": "private key header",
       "pattern": "-----BEGIN [A-Z ]*PRIVATE KEY-----"
+    },
+    {
+      "name": "known credential formats (JWT, AWS access key, GitHub token, sk- key, tok_live/tok_test)",
+      "pattern": "\\beyJ[A-Za-z0-9_-]{8,}\\.[A-Za-z0-9_-]{8,}\\.[A-Za-z0-9_-]{4,}|\\bAKIA[0-9A-Z]{16}\\b|\\bgh[pousr]_[A-Za-z0-9]{20,}|\\bsk-[A-Za-z0-9]{20,}|\\btok_(?:live|test)_[A-Za-z0-9]+"
+    },
+    {
+      "name": "credentials embedded in a URL (scheme://user:password@host)",
+      "pattern": "://[^\\s/:@]+:[^\\s/@]+@"
     }
   ]
 }

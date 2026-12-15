@@ -78,11 +78,23 @@ def main():
     expected = (ROOT / "examples/expected-outputs.md").read_text(encoding="utf-8")
     for secret in PLANTED_SECRETS:
         check(f"zero leak in expected-outputs.md: {secret}", secret not in expected)
+    canon = (ROOT / "skills/log-rca/masking-rules.md").read_bytes()
+    for s in ("shift-handover", "manager-update"):
+        check(f"{s} has identical standalone masking-rules.md",
+              (ROOT / f"skills/{s}/masking-rules.md").read_bytes() == canon)
+        sk = (ROOT / f"skills/{s}/SKILL.md").read_text(encoding="utf-8")
+        check(f"{s} SKILL.md references only its own masking-rules.md", "skills/log-rca" not in sk and "(masking-rules.md)" in sk)
     for ok in ["token=[MASKED]", "Authorization: Bearer [REDACTED]", "password: ***",
-               "the signing secret was rotated yesterday", "Bearer token expired"]:
+               "the signing secret was rotated yesterday", "Bearer token expired",
+               "password=<redacted>", "token=\nnext line", "basic information shared"]:
         check(f"no false stop: {ok}", not stop_hits(ok))
     for bad in ["api_key=xyz123", "Authorization: Bearer abc.def.ghi1234", "password=Hunter2x",
-                "-----BEGIN RSA PRIVATE KEY-----", "secret: abcd"]:
+                "-----BEGIN RSA PRIVATE KEY-----", "secret: abcd",
+                "access_token=abc123xyz", "client_secret: s3cr3tvalue", '{"password": "Hunter2x"}',
+                "x-api-key: abcd1234", "pwd=Pass1234", "Authorization: Basic dXNlcjpwYXNz",
+                "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0In0.abcdEFGH", "AKIAIOSFODNN7EXAMPLE",
+                "ghp_abcdefghijklmnopqrstuvwxyz0123", "db url postgres://admin:Pw12345@dbhost/x",
+                "tok_live_9f8e7d6c5b4a"]:
         check(f"stop detected: {bad}", stop_hits(bad))
     check("+91 mobile masked", "9812345670" not in mask("call +91 9812345670 now"))
     plain = "2026-01-15 02:11:20 amount=499.00 txn=TXN1001 pool active=50"
