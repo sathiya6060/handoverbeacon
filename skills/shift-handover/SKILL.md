@@ -18,7 +18,7 @@ questions. The output format is fixed every time, so nothing gets buried.
   notes, and never ask the engineer to share a credential, token,
   password or secret value in any form.
 - **Stop on credentials (never mask, never quote).** If the shared text
-  matches a `stop` pattern in `skills/log-rca/masking-rules.md` (token,
+  matches a `stop` pattern in [`masking-rules.md`](masking-rules.md) (token,
   password, secret, api key, authorization or Bearer value, private-key
   header), stop immediately. Do not summarise, quote, mask or repeat the
   value. Output exactly:
@@ -73,7 +73,7 @@ so the next shift knows it was checked, not forgotten.
    time are stated, show the age. Otherwise omit the age — never estimate.
 4. **No PII in output.** PAN, card numbers, Indian mobile numbers and
    UPI ids never appear in the handover; if one is present in the
-   notes, leave it out (patterns: `skills/log-rca/masking-rules.md`).
+   notes, leave it out (patterns: [`masking-rules.md`](masking-rules.md)).
 5. **No new advice.** Do not add recommended actions, root causes or
    next steps that are not in the input. Pending actions come from the
    input only.

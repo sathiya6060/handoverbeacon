@@ -14,6 +14,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `log-rca` accuracy: currency only if stated, repeats go under `Error
   groups` not Cascade, recovered/declined/pending transactions counted
   separately, confidence rubric, truncated-window cap, PII warning line.
+- Stop patterns cover prefixed/quoted keys (`access_token`, `"password":`), `pwd`, private keys, JWT/AWS/GitHub/`sk-` formats and URL credentials.
+- Each skill ships its own `masking-rules.md` (test-enforced identical copies) so it works when installed standalone.
 - New examples and evals: decline-and-recovery, truncated-window, three
   stop cases (15 eval cases).
 - Docs: version pin `@v0.1.0`, evals described honestly, author wording.

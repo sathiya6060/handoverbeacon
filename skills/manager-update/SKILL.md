@@ -18,7 +18,7 @@ and refuses to invent the numbers managers ask for.
   unredacted text, and never ask the engineer to share a credential,
   token, password or secret value in any form.
 - **Stop on credentials (never mask, never quote).** If the shared text
-  matches a `stop` pattern in `skills/log-rca/masking-rules.md` (token,
+  matches a `stop` pattern in [`masking-rules.md`](masking-rules.md) (token,
   password, secret, api key, authorization or Bearer value, private-key
   header), stop immediately. Do not summarise, quote, mask or repeat the
   value. Output exactly:
@@ -68,7 +68,7 @@ service that talks to banks)", not just "PG timeout spike").
    errors" = monitoring, not resolved.
 4. **No PII in output.** PAN, card numbers, mobile numbers and UPI ids
    never appear in the update; if one is present in the facts, leave it
-   out (patterns: `skills/log-rca/masking-rules.md`).
+   out (patterns: [`masking-rules.md`](masking-rules.md)).
 5. **No blame, no names of individuals** unless the input names an owner
    for an action; teams are fine ("payments team is on it").
 6. **Next update time is mandatory in the template.** If not stated, the
