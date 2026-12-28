@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "handoverbeacon"
+abstract: "Agent skills for production support: shift handover, manager updates, log RCA and payment-failure analysis with PII masking for Claude Code, Codex and Cursor."
+type: software
+authors:
+  - given-names: "Sathiyaseelan"
+    family-names: "S"
+    orcid: "https://orcid.org/0009-0008-5211-8437"
+repository-code: "https://github.com/sathiya6060/handoverbeacon"
+license: MIT
+keywords:
+  - production-support
+  - incident-management
+  - shift-handover
+  - log-analysis
+  - root-cause-analysis
+  - pii-masking
+  - agent-skills
